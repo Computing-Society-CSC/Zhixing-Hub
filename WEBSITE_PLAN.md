@@ -1,6 +1,13 @@
 # Zhixing Hub | 2026–27 website plan
 
-**Working draft for Computing Society and the Experiential Learning Office (EL).** Decisions on access, publication, language, staffing and hosting are open. This plan follows the kickoff for the first demo and uses the proposal for verification, review and handover.
+**Confirmed direction.** The kickoff defines the first release. Anyone can browse approved listings without signing in. Only assigned Leaders can edit each project. The project owner reports EL approval for photos, contacts and publishing edits.
+
+## First release
+
+- **Explore and profiles** — searchable cards, combined filters, exact meeting times, shareable profiles, recruitment posters and activity timelines with photos.
+- **Leader workspace** — sign in, open assigned projects, preview changes, replace media and publish updates.
+- **Pilot** — test the complete workflow with 5–10 projects.
+- **Later additions** — week view, Guide, shortlist, comparison and a dedicated review dashboard. The screen inventory includes these future pages.
 
 ## The student experience
 
@@ -29,11 +36,11 @@ Source: Book Master p. 30 and timetable A6:B6. The Thursday evening example in t
 | Guide /guide | Explain blocks, CAS terminology, how to choose and where to sign up. Link to the current official handbook and sign-up channel once confirmed. | Keep dated instructions tied to the academic year. Provide a correction channel. |
 | Leader sign-in /login | Use an approved school identity or invitations. Return to the requested editor after sign-in. | An authenticated user without assignments sees how to request access. |
 | My Zhixings /leader | List assigned projects with status, pending changes, last verification and preview links. | Support co-Leaders and annual reassignment. |
-| Editor /leader/[id] | Edit project details, sessions, cover, poster and activities. Preview the student view and submit changes. | Preserve the current listing if a save or upload fails. Warn before discarding edits. |
-| Review /review | A designated reviewer compares versions, requests a correction, approves or archives. | For a small pilot use a restricted manual review process before building a full dashboard. |
+| Editor /leader/[id] | Edit project details, sessions, cover, poster and activities. Preview the student view and save drafts or publish changes. | Preserve the current listing if a save or upload fails. Warn before discarding edits. |
+| Review /review (later) | Manage initial approvals, archive listings and inspect version history. | Use manual initial approval during the pilot. Return corrections to assigned Leaders. |
 | Shortlist /saved | After the pilot, compare up to three choices by time, strands, prerequisites and commitment. | Warn about shared blocks and overlapping hours. Clearly label device-only storage and offer Clear. |
 
-Keep the header small with the Hub name, Explore, Guide and Leader sign-in. Replace sign-in with My Zhixings for assigned Leaders. Add Saved when available. Use English initially with original project names and searchable aliases, pending language choice.
+Keep the header small with the Hub name, Explore and Leader sign-in. Replace sign-in with My Zhixings for assigned Leaders. Add Guide and Saved when available. Use English initially with original project names and searchable aliases, pending language choice.
 
 ## Visual direction
 
@@ -59,27 +66,27 @@ On desktop use three cards per row, with search above a compact filter bar. On m
 
 ## Publishing and ownership
 
-1. The lead creates a draft with its source, academic year and assigned Leaders. Start with fictional records while permissions are pending.
+1. The lead sets up a private record with its source, academic year and assigned Leaders. Only assigned Leaders can change listing content.
 2. A Leader verifies the listing and previews the cover and poster independently. Each new activity needs a title, date and at least one photo with a description. Allow removing individual photos before submission.
-3. Save a new revision. Keep the previous published version visible during review. Default to review for all changes until EL specifies which fields can go live directly.
-4. The reviewer checks the schedule, contact channel, image permissions and poster content. Approval switches the published version. A returned draft includes the reason. Record who changed what and when.
+3. **Save draft** stores a private revision. The existing public page stays live. For a new listing, **Submit for approval** sends a preview to the designated reviewer. Only approved listings appear in public results.
+4. **Proposed default for approved listings.** Assigned Leaders can preview and select **Publish changes** directly. Check times, public contacts, poster links and photo permissions in the preview. On success, show a live link. Record who published each revision and retain the prior version for rollback.
 5. Provide a way to withdraw media promptly. Review listings each term, transfer ownership at handover and archive old offerings without breaking shared links.
 
-Public browsing is a proposal. Until the audience is confirmed, keep real material private. Separate publishing permission from permission to edit. Do not expose private contact details, raw files, pending media or internal review notes through public endpoints.
+Public visitors can read published content only. Keep private contacts, original source files, drafts and review notes out of public responses. Check current assignments on every write, including uploads, publication and deletion.
 
 ## Implementation and delivery
 
-Proposed kickoff stack: Next.js with TypeScript, Supabase Postgres, Auth and Storage, and a Vercel preview if approved. Validate access on campus and off campus with the intended devices before committing to hosting. The proposal's Flask and SQLite path remains an option if mentoring or hosting constraints favour it. Choose one before backend implementation.
+Build with Next.js and Supabase Postgres, Auth and Storage. Use TypeScript for shared data types. Test a Vercel preview on campus and off campus before committing to hosting.
 
 Use stable project IDs and slugs, annual offerings, meetings, strands and interests, Leader assignments, activities, media and revisions. Provide published list and detail reads, assignment-scoped writes and restricted review actions. Enforce permissions on the server and database. Validate image type and size, remove location metadata, store draft uploads privately and retain prior files until the new version succeeds.
 
 | Stage | Deliverable | Ready when |
 |---|---|---|
-| 1 · Agree scope | Confirm audience, language, block defaults, sample fields, reviewer and hosting constraints. Sketch Explore, profile and editor. | All contributors can describe the same student and Leader journeys. |
+| 1 · Prepare demo | Confirm language, block defaults, sample fields, reviewer and hosting constraints. Sketch Explore, profile and editor. | All contributors can describe the same student and Leader journeys. |
 | 2 · Clickable demo | Three fictional examples covering multiple strands, multiple sessions and an unknown time. Mock the editor and media viewer. | A student finds a suitable project on a phone and can return to the filtered results. |
-| 3 · Integrated pilot | Connect reads, sign-in, assigned edits, media and review. Add week view and Guide after the core flow works. | A permitted edit reaches the profile after approval. A second Leader cannot change it. Failed uploads leave the old version intact. |
+| 3 · Integrated pilot | Connect public reads, sign-in, assignments, media, initial approval and publishing. | A Leader replaces a cover and publishes an activity with photos. An anonymous visitor sees it below the poster. An unassigned Leader cannot change it. Failed uploads leave the old version intact. |
 | 4 · Content and testing | Invite 5–10 approved projects. Verify every field, test keyboard and mobile use, archive a listing and restore a backup in staging. | Each listing has a named owner and review date. No draft or unapproved media is visible to visitors. |
-| 5 · Decide rollout | Observe students and Leaders, fix blockers, repeat tasks and share findings with EL. | EL agrees audience, ownership, termly checks and whether to expand. |
+| 5 · Decide rollout | Observe students and Leaders, fix blockers, repeat tasks and share findings with EL. | EL agrees ownership, termly checks and whether to expand. |
 
 With four contributors, split public UI, Leader UI, data and reads, and auth and uploads. Pair each interface owner with the corresponding backend owner for reviews. If the proposal's lead and two developers are the actual team, build one journey at a time with the lead integrating and the developers rotating implementation and testing.
 
@@ -91,7 +98,7 @@ Prioritize shortlist and comparison after testing schedule discovery. Add dated 
 
 ## Inputs still needed
 
-- Confirm the kickoff or proposal as the release baseline, team availability and target demo date.
-- Identify who can browse and who approves schedule changes, photos, room numbers, contact links and poster QR codes.
+- Confirm team availability and target demo date.
+- Name the initial listing reviewer and confirm whether subsequent changes go live directly or need review.
 - Confirm authoritative block times and the current sign-up and handbook links.
 - Choose the visual direction and language. School branding files and one cleared example of a cover, poster and activity photo will help with the first design.
