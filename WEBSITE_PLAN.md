@@ -2,7 +2,7 @@
 
 **Confirmed direction.** The kickoff defines the first release. Anyone can browse approved listings without signing in. Only assigned Leaders can edit each project. The project owner reports EL approval for photos, contacts and publishing edits.
 
-## First release
+## First release target
 
 - **Explore and profiles** — searchable cards, combined filters, exact meeting times, shareable profiles, recruitment posters and activity timelines with photos.
 - **Leader workspace** — sign in, open assigned projects, preview changes, replace media and publish updates.
@@ -59,7 +59,7 @@ On desktop use three cards per row, with search above a compact filter bar. On m
 
 | Evidence | Action |
 |---|---|
-| The timetable has 124 populated project slots across 12 blocks, including repeated sessions. | Reconcile names and sessions before counting unique projects. Keep aliases for spelling differences. |
+| The timetable has 123 nonblank project slots across 12 blocks, including repeated sessions. | Reconcile names and sessions before counting unique projects. Keep aliases for spelling differences. |
 | Handbook pp. 4–5 gives A as 16:30–17:50 and L as 15:30–17:00. The sheet gives A as 16:30–17:30 and L as 15:30–17:30. Its tab reads “Timetable 23 24”. | Use the sheet for mockups only until EL confirms the year and block defaults. Record project-specific exceptions separately. |
 | Block G has a longer off-campus window. Some sports have multiple sessions. | Ask Leaders which meetings are compulsory and verify custom end times. |
 | The book mixes posters, personal details, QR codes and text. Some pages have little extractable text. | Create private draft records, review each image and destination, and publish only approved fields. Keep original files outside the web build. |
