@@ -22,6 +22,24 @@ export const slots: Record<string, string> = {
   K: "Thursday 20:10–21:10",
   L: "Friday 15:30–17:30",
 };
+type ProjectLeader = { name: string; schoolEmail: string };
+type ProjectSupervisor = { name: string };
+type ProjectActivity = {
+  id: string;
+  date: string;
+  title: string;
+  description: string;
+  images: [string, ...string[]];
+  optionalLinks?: string[];
+};
+type ProjectDetails = {
+  requirements: string[];
+  leaders: ProjectLeader[];
+  supervisors: ProjectSupervisor[];
+  interestTags: string[];
+  activities: ProjectActivity[];
+};
+
 function project(
   id: string,
   name: string,
@@ -33,6 +51,13 @@ function project(
   about: string,
   plan: string[],
   note = "",
+  {
+    requirements = [],
+    leaders = [],
+    supervisors = [],
+    interestTags = [],
+    activities = [],
+  }: Partial<ProjectDetails> = {},
 ) {
   return {
     id,
@@ -45,6 +70,11 @@ function project(
     about,
     plan,
     note,
+    requirements,
+    leaders,
+    supervisors,
+    interestTags,
+    activities,
   };
 }
 export const projects = [
