@@ -1162,18 +1162,19 @@ details {
   }
   .search {
     margin-top: 18px;
-    padding: 6px 6px 6px 13px;
+    padding: 6px 6px 6px 11px;
     gap: 7px;
     border-radius: 14px;
     max-width: none;
   }
   .search svg {
-    width: 18px;
+    flex: 0 0 18px;
+    height: 18px;
   }
   .search .primary {
     font-size: 13px;
     border-radius: 10px;
-    padding: 9px 14px;
+    padding: 10px 11px;
   }
   .slider {
     bottom: 14px;
@@ -1207,7 +1208,8 @@ details {
   }
   .categories {
     margin-right: -5.5%;
-    padding-right: 6%;
+    padding-right: 36px;
+    mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
   }
   .categories button {
     font-size: 13px;
@@ -1302,6 +1304,11 @@ details {
   }
   .categories {
     margin-top: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .search svg {
+    display: none;
   }
 }
 nav .mobile-login {
