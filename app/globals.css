@@ -54,7 +54,6 @@ nav a,
 .time,
 .meeting,
 .bar > a,
-.step,
 .roles,
 .filters,
 .choices,
@@ -644,13 +643,11 @@ footer img {
 .panel h2 {
   margin-top: 0;
 }
-.meeting,
-.step {
+.meeting {
   margin: 16px 0;
   font-size: 15px;
   overflow-wrap: anywhere;
 }
-.step b,
 .meeting svg,
 .poster,
 form a {
@@ -662,8 +659,211 @@ hr {
   margin: 24px 0;
 }
 .poster img {
-  width: 66px;
-  border-radius: 6px;
+  width: 100%;
+  border-radius: 14px;
+}
+.profile .detail {
+  overflow-wrap: anywhere;
+}
+.detail > * {
+  min-width: 0;
+}
+.profile .detail {
+  row-gap: 36px;
+}
+.profile-cover {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  background: #f5f8fa;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.profile-cover .feature {
+  height: 100%;
+  border-radius: 0;
+  aspect-ratio: 1.85;
+}
+.profile-summary {
+  align-self: center;
+  padding: clamp(24px, 3vw, 48px);
+}
+.profile-categories {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+}
+.profile .detail h1 {
+  margin: 12px 0 18px;
+  font-size: clamp(30px, 3.2vw, 50px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.profile-summary .tags {
+  flex-wrap: wrap;
+}
+.detail h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.detail h2 svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.profile-story,
+.detail aside {
+  display: grid;
+  gap: 28px;
+}
+.requirements {
+  padding: 24px;
+  border-radius: 18px;
+  background: #f5f8fa;
+}
+.project-team,
+.recruitment {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.project-team h3 {
+  color: var(--muted);
+  font-size: 14px;
+}
+.project-team h3:last-of-type {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.profile .detail p {
+  margin: 8px 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.detail h3 {
+  font-size: 16px;
+  margin: 20px 0 6px;
+}
+.detail ul {
+  padding-left: 20px;
+  margin: 0;
+}
+.detail li {
+  margin: 6px 0;
+  padding-left: 4px;
+}
+.detail li::marker,
+.project-team svg,
+.timeline time,
+.detail a {
+  color: var(--teal);
+}
+.schedule {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.schedule h2 {
+  font-size: 17px;
+}
+.detail aside h2 {
+  font-size: 21px;
+}
+.schedule .meeting {
+  color: var(--ink);
+  margin: 10px 0 0;
+}
+.project-team {
+  container-type: inline-size;
+}
+.project-team div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 8px;
+  font-size: clamp(13px, 3.8cqi, 15px);
+  letter-spacing: -0.01em;
+  margin: 8px 0;
+}
+.detail a {
+  display: block;
+  text-decoration: underline;
+}
+.timeline article {
+  position: relative;
+  border-left: 2px solid var(--line);
+  padding: 0 0 24px 22px;
+}
+.timeline article::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+.timeline time {
+  font-size: 14px;
+  font-weight: 700;
+}
+.timeline h3 {
+  margin-top: 6px;
+  font-size: 20px;
+}
+.activity-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+.activity-images img {
+  width: 100%;
+  border-radius: 12px;
+}
+.poster {
+  position: relative;
+  width: 100%;
+  cursor: zoom-in;
+}
+.poster svg {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: white;
+  padding: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+@media (max-width: 900px) {
+  .profile-cover {
+    display: block;
+  }
+  .profile-cover .feature {
+    height: auto;
+    aspect-ratio: 1.65;
+  }
+  .profile-story,
+  .detail aside {
+    margin-top: 26px;
+  }
+  .project-team,
+  .recruitment {
+    padding: 18px 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .requirements,
+  .profile-summary {
+    padding: 20px;
+  }
+  .profile .detail h2 {
+    font-size: 21px;
+  }
 }
 .large {
   width: min(1120px, 95%);

@@ -22,6 +22,25 @@ export const slots: Record<string, string> = {
   K: "Thursday 20:10–21:10",
   L: "Friday 15:30–17:30",
 };
+type ProjectLeader = { name: string; schoolEmail: string | null };
+type ProjectSupervisor = { name: string };
+type ProjectActivity = {
+  id: string;
+  date: string; // YYYY-MM-DD
+  title: string;
+  description: string;
+  images: [string, ...string[]];
+  optionalLinks?: string[];
+};
+type ProjectDetails = {
+  requirements: string[];
+  leaders: ProjectLeader[];
+  leaderLabel: "Leaders" | "Captains" | "Contacts";
+  supervisors: ProjectSupervisor[];
+  interestTags: string[];
+  activities: ProjectActivity[];
+};
+
 function project(
   id: string,
   name: string,
@@ -33,6 +52,14 @@ function project(
   about: string,
   plan: string[],
   note = "",
+  {
+    requirements = [],
+    leaders = [],
+    leaderLabel = "Leaders",
+    supervisors = [],
+    interestTags = [],
+    activities = [],
+  }: Partial<ProjectDetails> = {},
 ) {
   return {
     id,
@@ -45,6 +72,12 @@ function project(
     about,
     plan,
     note,
+    requirements,
+    leaders,
+    leaderLabel,
+    supervisors,
+    interestTags,
+    activities,
   };
 }
 export const projects = [
@@ -63,6 +96,13 @@ export const projects = [
       "Match preparation and tournament play",
     ],
     "Both sessions are listed in the timetable. Confirm practice times with the team before joining.",
+    {
+      requirements: ["Tryouts take place in the first week."],
+      leaders: [
+        { name: "Zihan (Oscar) Chen", schoolEmail: null },
+        { name: "Lennard Wigo", schoolEmail: null },
+      ],
+    },
   ),
   project(
     "orchestra",
@@ -74,6 +114,16 @@ export const projects = [
     "6323",
     "Play classical music with students across campus. The orchestra rehearses for Winterfest and the One World Concert and brings live music to audiences beyond school.",
     ["Ensemble rehearsal", "Campus performances", "Community concerts"],
+    "",
+    {
+      leaders: [
+        { name: "Carter Weng", schoolEmail: null },
+        { name: "Renee Cheng", schoolEmail: null },
+        { name: "Riley Symonette", schoolEmail: "rsymonette25@uwcchina.org" },
+        { name: "Zoie Wang", schoolEmail: "zwang25@uwcchina.org" },
+      ],
+      supervisors: [{ name: "Douglas Sillett" }],
+    },
   ),
   project(
     "climbing",
@@ -90,6 +140,7 @@ export const projects = [
       "Work through challenging routes",
     ],
     "Choose D for beginners or G for intermediate climbers.",
+    { requirements: ["All climbing equipment is provided."] },
   ),
   project(
     "computing",
@@ -105,6 +156,19 @@ export const projects = [
       "Learn Python or build a web interface and API",
       "Present your project on demo day",
     ],
+    "",
+    {
+      // Recruitment poster, Book Master page 30.
+      requirements: [
+        "The beginner track requires no coding experience.",
+        "The advanced track assumes familiarity with basic programming.",
+      ],
+      leaders: [
+        { name: "Hongyu (Andy) Lu", schoolEmail: "hylu25@uwcchina.org" },
+        { name: "Shouzhong (Leo) Bai", schoolEmail: "szbai25@uwcchina.org" },
+      ],
+      supervisors: [{ name: "David Olalekan Afolabi" }],
+    },
   ),
   project(
     "kayaking",
@@ -120,7 +184,18 @@ export const projects = [
       "Paddling practice around campus",
       "Island trips and team races",
     ],
-    "Choose D for beginners or I for intermediate paddlers.",
+    "",
+    {
+      requirements: [
+        "Choose Block D for beginners or Block I for intermediate paddlers.",
+      ],
+      leaders: [
+        { name: "Yinuo (Chloe) Tao", schoolEmail: null },
+        { name: "Xuetong (Amy) Zhai", schoolEmail: null },
+        { name: "Liming (Leo) Yang", schoolEmail: null },
+        { name: "Alex Martinov Kirichev", schoolEmail: null },
+      ],
+    },
   ),
   project(
     "birds",
@@ -136,6 +211,15 @@ export const projects = [
       "Observe behaviour in the field",
       "Share conservation ideas",
     ],
+    "",
+    {
+      leaderLabel: "Contacts",
+      leaders: [
+        { name: "Jiuyi (Jojo) Zhang", schoolEmail: "jyzhang25@uwcchina.org" },
+        { name: "Sihan (Max) Chen", schoolEmail: "shchen25@uwcchina.org" },
+        { name: "Wen (Michael) Ye", schoolEmail: "wye24@uwcchina.org" },
+      ],
+    },
   ),
   project(
     "dance",
@@ -147,6 +231,13 @@ export const projects = [
     "Dance Studio",
     "Explore classical Chinese dance and ethnic folk dance. Connect the movements you learn in the studio with their cultural origins.",
     ["Explore dance traditions", "Practise choreography", "Perform together"],
+    "",
+    {
+      leaders: [
+        { name: "Jianing (Joy) Xie", schoolEmail: "jnxie24@uwcchina.org" },
+        { name: "Xinrui (Verity) Zhou", schoolEmail: "xrzhou24@uwcchina.org" },
+      ],
+    },
   ),
   project(
     "studio",
@@ -162,6 +253,15 @@ export const projects = [
       "Record and mix student music",
       "Design a physical release",
     ],
+    "",
+    {
+      leaderLabel: "Contacts",
+      leaders: [
+        { name: "Harry", schoolEmail: null },
+        { name: "Jack", schoolEmail: null },
+        { name: "Michelle", schoolEmail: null },
+      ],
+    },
   ),
   project(
     "badminton",
@@ -173,6 +273,16 @@ export const projects = [
     "Sports Hall",
     "Build strength and court skills as part of a mixed competitive team. Alternate conditioning with practice games and match preparation.",
     ["Strength training", "Team practice", "Friendly matches"],
+    "",
+    {
+      requirements: [
+        "Students of all skill levels are welcome. Training groups are assigned by level.",
+      ],
+      leaders: [
+        { name: "Haojia Hu", schoolEmail: "hjhu24@uwcchina.org" },
+        { name: "Harry Cao", schoolEmail: "cxcao24@uwcchina.org" },
+      ],
+    },
   ),
   project(
     "sign",
@@ -188,6 +298,17 @@ export const projects = [
       "Explore Deaf culture",
       "Share signing skills",
     ],
+    "",
+    {
+      leaders: [
+        { name: "Hening (Angel) Gao", schoolEmail: "hngao24@uwcchina.org" },
+        {
+          name: "Alesia-Maria (Alesia) Iancau",
+          schoolEmail: "aiancau25@uwcchina.org",
+        },
+        { name: "Zihan (Harper) Wang", schoolEmail: "zhwang24@uwcchina.org" },
+      ],
+    },
   ),
   project(
     "gardening",
@@ -203,6 +324,15 @@ export const projects = [
       "Plant and maintain seasonal crops",
       "Host a campus gardening day",
     ],
+    "",
+    {
+      leaders: [
+        { name: "Miao (Muiky) He", schoolEmail: null },
+        { name: "Kei On (Angel) Wu", schoolEmail: null },
+        { name: "Chi (Eva) Zhang", schoolEmail: null },
+        { name: "Wen (Michael) Ye", schoolEmail: null },
+      ],
+    },
   ),
   project(
     "dragon",
@@ -218,7 +348,8 @@ export const projects = [
       "Rehearse formations",
       "Perform for the community",
     ],
-    "Extended practice on Thursday from 19:00 to 21:00.",
+    "",
+    { leaders: [{ name: "Yi (Emma) Zhou", schoolEmail: null }] },
   ),
   project(
     "swimming",
@@ -230,6 +361,16 @@ export const projects = [
     "Swimming Pool",
     "Train in the campus pool with the varsity swim team. Improve your stroke technique, pacing and endurance.",
     ["Stroke practice", "Endurance sets", "Team race preparation"],
+    "",
+    {
+      requirements: ["Time trials take place in the second week."],
+      leaderLabel: "Captains",
+      leaders: [
+        { name: "Bella Wang", schoolEmail: "bwang24@uwcchina.org" },
+        { name: "Ethan Ma", schoolEmail: "ycma25@uwcchina.org" },
+        { name: "Matthew Chan", schoolEmail: "mchan25@uwcchina.org" },
+      ],
+    },
   ),
   project(
     "volleyball",
@@ -241,6 +382,15 @@ export const projects = [
     "Sports Hall",
     "Join the junior varsity squad and practise reading the game with your teammates. Build a foundation in passing, setting and serving.",
     ["Ball control", "Team formations", "Practice matches"],
+    "",
+    {
+      requirements: ["Players of all ages and genders are welcome."],
+      leaderLabel: "Captains",
+      leaders: [
+        { name: "Iris Yu Liu", schoolEmail: "iliu25@uwcchina.org" },
+        { name: "Mile (Miller) Zhang", schoolEmail: "mlzhang25@uwcchina.org" },
+      ],
+    },
   ),
 ];
 export type Project = (typeof projects)[number];
